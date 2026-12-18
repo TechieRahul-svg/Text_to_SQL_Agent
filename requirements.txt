@@ -1,0 +1,3 @@
+sqlglot
+python-dotenv
+pytest
