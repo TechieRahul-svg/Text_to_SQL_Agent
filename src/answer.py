@@ -3,13 +3,18 @@ import json
 from src.llm import chat, SMALL
 
 
+MAX_ROWS_FOR_LLM = 20
+
+
 def generate_answer(question, query_result):
 
     # Keep the prompt reasonably small.
+    sample_rows = query_result["rows"][:MAX_ROWS_FOR_LLM]
     result_for_llm = {
         "columns": query_result["columns"],
-        "rows": query_result["rows"][:20],
+        "rows": sample_rows,
         "row_count": query_result["row_count"],
+        "rows_shown_to_assistant": len(sample_rows),
         "truncated": query_result["truncated"],
     }
 
@@ -34,8 +39,10 @@ INSTRUCTIONS:
 2. Use only the values present in the database results.
 3. Do not invent numbers, facts, or explanations.
 4. If there are no rows, clearly say that no matching records were found.
-5. If the results were truncated, mention that only the first
-   100 rows are being shown.
+5. If `truncated` is true, mention that more than 100 matching rows exist
+   and only the first 100 were retrieved. If `rows_shown_to_assistant` is
+   less than `row_count`, mention that only the first `rows_shown_to_assistant`
+   sample rows are shown.
 6. Do not repeat the SQL query unless the user asks for it.
 """
 

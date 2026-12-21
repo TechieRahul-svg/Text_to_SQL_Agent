@@ -2,10 +2,9 @@ import sqlite3
 import time
 
 from src.database import get_query_connection
-from src.validator import validate_sql
+from src.validator import MAX_ROWS, validate_sql
 
 
-MAX_ROWS = 100
 QUERY_TIMEOUT_SECONDS = 3
 
 
@@ -13,6 +12,7 @@ def run_query(sql):
 
     # Security: validate SQL before execution.
     validated_sql = validate_sql(sql)
+    execution_sql = validate_sql(sql, fetch_extra=True)
 
     connection = None
 
@@ -30,7 +30,7 @@ def run_query(sql):
 
         cursor = connection.cursor()
 
-        cursor.execute(validated_sql)
+        cursor.execute(execution_sql)
 
         columns = [column[0] for column in cursor.description]
 
