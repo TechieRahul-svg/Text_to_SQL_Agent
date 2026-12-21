@@ -9,6 +9,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 BIG = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+SMALL = os.getenv("GROQ_SMALL_MODEL", "openai/gpt-oss-20b")
 
 
 def _get_client():
