@@ -54,6 +54,17 @@ INSTRUCTIONS:
 1. Generate a query using only tables and columns
    present in the provided schema.
 2. Use correct JOIN conditions based on foreign keys.
+   Choose JOIN type based on the semantic intent of the question:
+   - Prefer INNER JOIN when the question asks about entities
+     participating in a relationship (for example, records associated
+     with a role, activity, or related entity).
+   - Use LEFT JOIN only when the question explicitly requests all
+     records from the primary entity including those without matching
+     records, or specifically asks for unmatched, zero-count, or
+     never-associated entities.
+   - Interpret phrases like "each", "all", "including those with none",
+     and "without any" in context; do not assume "each" always means
+     LEFT JOIN.
 3. Use SQLite-compatible SQL syntax.
 4. Generate exactly one read-only SELECT query.
 5. Do not generate INSERT, UPDATE, DELETE, DROP,
