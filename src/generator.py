@@ -13,12 +13,7 @@ def clean_sql(response_text):
     sql = response_text.strip()
 
     # Remove ```sql ... ``` or ``` ... ```
-    sql = re.sub(
-        r"^```(?:sql)?\s*|\s*```$",
-        "",
-        sql,
-        flags=re.IGNORECASE
-    )
+    sql = re.sub(r"^```(?:sql)?\s*|\s*```$", "", sql, flags=re.IGNORECASE)
 
     return sql.strip()
 
@@ -62,9 +57,19 @@ INSTRUCTIONS:
      records from the primary entity including those without matching
      records, or specifically asks for unmatched, zero-count, or
      never-associated entities.
-   - Interpret phrases like "each", "all", "including those with none",
-     and "without any" in context; do not assume "each" always means
-     LEFT JOIN.
+   - Interpret phrases like "each", "every", "all", "including those with none",
+     and "without any" in context; words such as "each" and "every" do not
+     automatically require LEFT JOIN.
+
+   Example A:
+   Question: "How many projects does each project lead manage?"
+   Expected JOIN: INNER JOIN.
+   Reason: Return project leads who participate in the project relationship.
+
+   Example B:
+   Question: "How many projects does each staff member manage, including those with none?"
+   Expected JOIN: LEFT JOIN.
+   Reason: Preserve every staff member, including those without matching projects.
 3. Use SQLite-compatible SQL syntax.
 4. Generate exactly one read-only SELECT query.
 5. Do not generate INSERT, UPDATE, DELETE, DROP,
@@ -77,15 +82,7 @@ SQL QUERY:
 """
 
     # Step 4: Send prompt to the LLM
-    response = chat(
-        BIG,
-        [
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
-    )
+    response = chat(BIG, [{"role": "user", "content": prompt}])
 
     # Step 5: Extract LLM response
     response_text = response.choices[0].message.content
