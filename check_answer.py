@@ -2,7 +2,6 @@ from src.generator import generate_sql
 from src.executor import run_query
 from src.answer import generate_answer
 
-
 def main():
 
     question = "Which country's customers spent the most money?"

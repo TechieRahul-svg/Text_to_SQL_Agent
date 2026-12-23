@@ -1,3 +1,4 @@
+
 from src.generator import generate_sql
 
 

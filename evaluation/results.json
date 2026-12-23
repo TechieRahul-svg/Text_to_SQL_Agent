@@ -9,14 +9,14 @@
     "sql_execution_success": 30,
     "sql_execution_success_rate": 1.0,
     "result_evaluated": 30,
-    "result_correct": 30,
-    "result_accuracy": 1.0,
+    "result_correct": 29,
+    "result_accuracy": 0.9667,
     "answer_generation_success": 30,
     "answer_generation_success_rate": 1.0,
     "answer_evaluated": 14,
     "answer_correct": 14,
     "answer_accuracy": 1.0,
-    "average_latency_seconds": 8.78
+    "average_latency_seconds": 8.11
   },
   "by_difficulty": {
     "easy": {
@@ -36,7 +36,7 @@
       "answer_evaluated": 7,
       "answer_correct": 7,
       "answer_accuracy": 1.0,
-      "average_latency_seconds": 9.81
+      "average_latency_seconds": 4.77
     },
     "medium": {
       "total_questions": 10,
@@ -48,14 +48,14 @@
       "sql_execution_success": 10,
       "sql_execution_success_rate": 1.0,
       "result_evaluated": 10,
-      "result_correct": 10,
-      "result_accuracy": 1.0,
+      "result_correct": 9,
+      "result_accuracy": 0.9,
       "answer_generation_success": 10,
       "answer_generation_success_rate": 1.0,
       "answer_evaluated": 2,
       "answer_correct": 2,
       "answer_accuracy": 1.0,
-      "average_latency_seconds": 8.21
+      "average_latency_seconds": 8.98
     },
     "hard": {
       "total_questions": 10,
@@ -74,7 +74,7 @@
       "answer_evaluated": 5,
       "answer_correct": 5,
       "answer_accuracy": 1.0,
-      "average_latency_seconds": 8.33
+      "average_latency_seconds": 10.59
     }
   },
   "results": [
@@ -90,7 +90,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 1.8382,
+      "latency_seconds": 2.1535,
       "error": null
     },
     {
@@ -105,7 +105,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 13.868,
+      "latency_seconds": 1.697,
       "error": null
     },
     {
@@ -120,7 +120,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 14.2593,
+      "latency_seconds": 1.5432,
       "error": null
     },
     {
@@ -135,7 +135,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 13.7721,
+      "latency_seconds": 1.7127,
       "error": null
     },
     {
@@ -150,7 +150,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 7.5634,
+      "latency_seconds": 1.5153,
       "error": null
     },
     {
@@ -165,7 +165,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 15.4801,
+      "latency_seconds": 1.9134,
       "error": null
     },
     {
@@ -173,14 +173,14 @@
       "difficulty": "easy",
       "question": "What are the names of all media types in alphabetical order?",
       "gold_sql": "SELECT Name FROM media_types ORDER BY Name ASC",
-      "generated_sql": "SELECT Name FROM media_types ORDER BY Name LIMIT 100",
+      "generated_sql": "SELECT Name FROM media_types ORDER BY Name ASC LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 7.7925,
+      "latency_seconds": 7.8184,
       "error": null
     },
     {
@@ -195,7 +195,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 7.8964,
+      "latency_seconds": 7.6438,
       "error": null
     },
     {
@@ -203,14 +203,14 @@
       "difficulty": "easy",
       "question": "What is the average invoice total rounded to 2 decimal places?",
       "gold_sql": "SELECT ROUND(AVG(Total), 2) AS AvgInvoiceTotal FROM invoices",
-      "generated_sql": "SELECT ROUND(AVG(Total), 2) AS AverageInvoiceTotal FROM invoices LIMIT 100",
+      "generated_sql": "SELECT ROUND(AVG(Total), 2) AS average_invoice_total FROM invoices LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 7.8266,
+      "latency_seconds": 10.8695,
       "error": null
     },
     {
@@ -225,7 +225,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 7.7912,
+      "latency_seconds": 10.8742,
       "error": null
     },
     {
@@ -233,14 +233,14 @@
       "difficulty": "medium",
       "question": "How many albums does each artist have? Show the top 5 artists with the most albums, ordered by album count descending and then artist name ascending.",
       "gold_sql": "SELECT ar.Name, COUNT(al.AlbumId) AS AlbumCount FROM artists ar JOIN albums al ON ar.ArtistId = al.ArtistId GROUP BY ar.ArtistId, ar.Name ORDER BY AlbumCount DESC, ar.Name ASC LIMIT 5",
-      "generated_sql": "SELECT a.Name, COUNT(al.AlbumId) AS AlbumCount FROM artists AS a JOIN albums AS al ON a.ArtistId = al.ArtistId GROUP BY a.ArtistId, a.Name ORDER BY AlbumCount DESC, a.Name ASC LIMIT 5",
+      "generated_sql": "SELECT a.Name, COUNT(al.AlbumId) AS AlbumCount FROM artists AS a LEFT JOIN albums AS al ON a.ArtistId = al.ArtistId GROUP BY a.ArtistId, a.Name ORDER BY AlbumCount DESC, a.Name ASC LIMIT 5",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.0068,
+      "latency_seconds": 1.9309,
       "error": null
     },
     {
@@ -255,7 +255,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 8.1725,
+      "latency_seconds": 10.8006,
       "error": null
     },
     {
@@ -263,14 +263,14 @@
       "difficulty": "medium",
       "question": "How many tracks are in each genre? List the genre name and track count, ordered by track count descending.",
       "gold_sql": "SELECT g.Name, COUNT(t.TrackId) AS TrackCount FROM genres g JOIN tracks t ON g.GenreId = t.GenreId GROUP BY g.GenreId, g.Name ORDER BY TrackCount DESC, g.Name ASC",
-      "generated_sql": "SELECT g.Name AS GenreName, COUNT(t.TrackId) AS TrackCount FROM genres AS g INNER JOIN tracks AS t ON t.GenreId = g.GenreId GROUP BY g.GenreId, g.Name ORDER BY TrackCount DESC LIMIT 100",
+      "generated_sql": "SELECT g.Name AS GenreName, COUNT(t.TrackId) AS TrackCount FROM genres AS g JOIN tracks AS t ON t.GenreId = g.GenreId GROUP BY g.GenreId, g.Name ORDER BY TrackCount DESC LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 9.3033,
+      "latency_seconds": 11.7465,
       "error": null
     },
     {
@@ -278,14 +278,14 @@
       "difficulty": "medium",
       "question": "List the top 5 customers by total spending. Return their first name, last name, and total amount spent, ordered by total spending descending and then last name ascending.",
       "gold_sql": "SELECT c.FirstName, c.LastName, ROUND(SUM(i.Total), 2) AS TotalSpent FROM customers c JOIN invoices i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId, c.FirstName, c.LastName ORDER BY TotalSpent DESC, c.LastName ASC LIMIT 5",
-      "generated_sql": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM customers AS c JOIN invoices AS i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY TotalSpent DESC, c.LastName ASC LIMIT 5",
+      "generated_sql": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM customers AS c JOIN invoices AS i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId, c.FirstName, c.LastName ORDER BY TotalSpent DESC, c.LastName ASC LIMIT 5",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.0144,
+      "latency_seconds": 3.0362,
       "error": null
     },
     {
@@ -300,7 +300,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.5174,
+      "latency_seconds": 2.135,
       "error": null
     },
     {
@@ -308,14 +308,14 @@
       "difficulty": "medium",
       "question": "How many tracks belong to each media type? Show the media type name and track count, ordered by track count descending.",
       "gold_sql": "SELECT m.Name, COUNT(t.TrackId) AS TrackCount FROM media_types m JOIN tracks t ON m.MediaTypeId = t.MediaTypeId GROUP BY m.MediaTypeId, m.Name ORDER BY TrackCount DESC",
-      "generated_sql": "SELECT mt.Name AS MediaTypeName, COUNT(t.TrackId) AS TrackCount FROM media_types AS mt JOIN tracks AS t ON t.MediaTypeId = mt.MediaTypeId GROUP BY mt.MediaTypeId, mt.Name ORDER BY TrackCount DESC LIMIT 100",
+      "generated_sql": "SELECT mt.Name AS MediaTypeName, COUNT(t.TrackId) AS TrackCount FROM media_types AS mt INNER JOIN tracks AS t ON mt.MediaTypeId = t.MediaTypeId GROUP BY mt.MediaTypeId, mt.Name ORDER BY TrackCount DESC LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 7.7773,
+      "latency_seconds": 13.1087,
       "error": null
     },
     {
@@ -330,7 +330,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 7.8375,
+      "latency_seconds": 12.0274,
       "error": null
     },
     {
@@ -345,7 +345,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 7.764,
+      "latency_seconds": 11.8418,
       "error": null
     },
     {
@@ -353,14 +353,14 @@
       "difficulty": "medium",
       "question": "How many invoices were issued in each year? Return the year and invoice count, ordered by year ascending.",
       "gold_sql": "SELECT strftime('%Y', InvoiceDate) AS Year, COUNT(*) AS InvoiceCount FROM invoices GROUP BY Year ORDER BY Year ASC",
-      "generated_sql": "SELECT STRFTIME('%Y', InvoiceDate) AS Year, COUNT(*) AS InvoiceCount FROM invoices GROUP BY Year ORDER BY Year ASC LIMIT 100",
+      "generated_sql": "SELECT CAST(STRFTIME('%Y', InvoiceDate) AS INTEGER) AS Year, COUNT(*) AS InvoiceCount FROM invoices GROUP BY Year ORDER BY Year ASC LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
-      "result_correct": true,
+      "result_correct": false,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.0689,
+      "latency_seconds": 10.7736,
       "error": null
     },
     {
@@ -368,14 +368,14 @@
       "difficulty": "medium",
       "question": "List the top 5 playlists with the most tracks, returning the playlist ID, playlist name, and track count, ordered by track count descending and then playlist ID ascending.",
       "gold_sql": "SELECT p.PlaylistId, p.Name, COUNT(pt.TrackId) AS TrackCount FROM playlists p JOIN playlist_track pt ON p.PlaylistId = pt.PlaylistId GROUP BY p.PlaylistId, p.Name ORDER BY TrackCount DESC, p.PlaylistId ASC LIMIT 5",
-      "generated_sql": "SELECT p.PlaylistId, p.Name, COUNT(pt.TrackId) AS TrackCount FROM playlists AS p JOIN playlist_track AS pt ON p.PlaylistId = pt.PlaylistId GROUP BY p.PlaylistId, p.Name ORDER BY TrackCount DESC, p.PlaylistId ASC LIMIT 5",
+      "generated_sql": "SELECT p.PlaylistId, p.Name, COUNT(pt.TrackId) AS track_count FROM playlists AS p JOIN playlist_track AS pt ON p.PlaylistId = pt.PlaylistId GROUP BY p.PlaylistId, p.Name ORDER BY track_count DESC, p.PlaylistId ASC LIMIT 5",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.6402,
+      "latency_seconds": 12.3944,
       "error": null
     },
     {
@@ -390,7 +390,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.3952,
+      "latency_seconds": 1.8571,
       "error": null
     },
     {
@@ -398,14 +398,14 @@
       "difficulty": "hard",
       "question": "Which artists have no albums in the database? Return the artist ID and name, ordered by artist ID ascending.",
       "gold_sql": "SELECT ar.ArtistId, ar.Name FROM artists ar LEFT JOIN albums al ON ar.ArtistId = al.ArtistId WHERE al.AlbumId IS NULL ORDER BY ar.ArtistId ASC",
-      "generated_sql": "SELECT a.ArtistId, a.Name FROM artists AS a LEFT JOIN albums AS al ON a.ArtistId = al.ArtistId WHERE al.AlbumId IS NULL ORDER BY a.ArtistId ASC LIMIT 100",
+      "generated_sql": "SELECT artists.ArtistId, artists.Name FROM artists LEFT JOIN albums ON albums.ArtistId = artists.ArtistId WHERE albums.AlbumId IS NULL ORDER BY artists.ArtistId ASC LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.5579,
+      "latency_seconds": 11.7118,
       "error": null
     },
     {
@@ -420,7 +420,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 7.8938,
+      "latency_seconds": 11.752,
       "error": null
     },
     {
@@ -435,7 +435,7 @@
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.278,
+      "latency_seconds": 11.127,
       "error": null
     },
     {
@@ -443,14 +443,14 @@
       "difficulty": "hard",
       "question": "Which customers have spent more than the average total spending per customer? Return the count of those customers.",
       "gold_sql": "SELECT COUNT(*) AS AboveAvgCustomers FROM (SELECT CustomerId, SUM(Total) AS CustomerTotal FROM invoices GROUP BY CustomerId) sub WHERE sub.CustomerTotal > (SELECT AVG(CustomerTotal) FROM (SELECT SUM(Total) AS CustomerTotal FROM invoices GROUP BY CustomerId))",
-      "generated_sql": "SELECT COUNT(*) AS CustomerCount FROM (SELECT c.CustomerId, COALESCE(SUM(i.Total), 0) AS total_spent FROM customers AS c LEFT JOIN invoices AS i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId) AS cs WHERE cs.total_spent > (SELECT AVG(customer_total) FROM (SELECT COALESCE(SUM(i2.Total), 0) AS customer_total FROM customers AS c2 LEFT JOIN invoices AS i2 ON c2.CustomerId = i2.CustomerId GROUP BY c2.CustomerId)) LIMIT 100",
+      "generated_sql": "SELECT COUNT(*) AS CustomerCount FROM (SELECT CustomerId, SUM(Total) AS TotalSpent FROM invoices GROUP BY CustomerId) AS cs WHERE cs.TotalSpent > (SELECT AVG(TotalSpent) FROM (SELECT CustomerId, SUM(Total) AS TotalSpent FROM invoices GROUP BY CustomerId) AS avg_cs) LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 8.6931,
+      "latency_seconds": 12.0887,
       "error": null
     },
     {
@@ -458,14 +458,14 @@
       "difficulty": "hard",
       "question": "Which employees have not been assigned as a support representative for any customer? Return their first name, last name, and title, ordered by last name ascending.",
       "gold_sql": "SELECT e.FirstName, e.LastName, e.Title FROM employees e LEFT JOIN customers c ON e.EmployeeId = c.SupportRepId WHERE c.CustomerId IS NULL ORDER BY e.LastName ASC",
-      "generated_sql": "SELECT e.FirstName, e.LastName, e.Title FROM employees AS e LEFT JOIN customers AS c ON c.SupportRepId = e.EmployeeId WHERE c.CustomerId IS NULL ORDER BY e.LastName ASC LIMIT 100",
+      "generated_sql": "SELECT e.FirstName, e.LastName, e.Title FROM employees AS e LEFT JOIN customers AS c ON e.EmployeeId = c.SupportRepId WHERE c.CustomerId IS NULL ORDER BY e.LastName ASC LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.1327,
+      "latency_seconds": 10.9599,
       "error": null
     },
     {
@@ -473,14 +473,14 @@
       "difficulty": "hard",
       "question": "Which artist generated the highest total sales revenue from invoice items? Return the artist name and total revenue rounded to 2 decimal places.",
       "gold_sql": "SELECT ar.Name, ROUND(SUM(ii.UnitPrice * ii.Quantity), 2) AS TotalRevenue FROM invoice_items ii JOIN tracks t ON ii.TrackId = t.TrackId JOIN albums al ON t.AlbumId = al.AlbumId JOIN artists ar ON al.ArtistId = ar.ArtistId GROUP BY ar.ArtistId, ar.Name ORDER BY TotalRevenue DESC LIMIT 1",
-      "generated_sql": "SELECT ar.Name AS ArtistName, ROUND(SUM(ii.UnitPrice * ii.Quantity), 2) AS TotalRevenue FROM invoice_items AS ii INNER JOIN tracks AS t ON ii.TrackId = t.TrackId INNER JOIN albums AS a ON t.AlbumId = a.AlbumId INNER JOIN artists AS ar ON a.ArtistId = ar.ArtistId GROUP BY ar.ArtistId ORDER BY TotalRevenue DESC LIMIT 1",
+      "generated_sql": "SELECT a.Name AS ArtistName, ROUND(SUM(ii.UnitPrice * ii.Quantity), 2) AS TotalRevenue FROM artists AS a JOIN albums AS al ON al.ArtistId = a.ArtistId JOIN tracks AS t ON t.AlbumId = al.AlbumId JOIN invoice_items AS ii ON ii.TrackId = t.TrackId GROUP BY a.ArtistId ORDER BY TotalRevenue DESC LIMIT 1",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 8.5303,
+      "latency_seconds": 8.4565,
       "error": null
     },
     {
@@ -488,14 +488,14 @@
       "difficulty": "hard",
       "question": "Which albums have a total duration of all their tracks longer than 1 hour (3,600,000 milliseconds)? Return the count of such albums.",
       "gold_sql": "SELECT COUNT(*) AS LongAlbumCount FROM (SELECT AlbumId FROM tracks GROUP BY AlbumId HAVING SUM(Milliseconds) > 3600000)",
-      "generated_sql": "SELECT COUNT(*) FROM (SELECT a.AlbumId FROM albums AS a JOIN tracks AS t ON a.AlbumId = t.AlbumId GROUP BY a.AlbumId HAVING SUM(t.Milliseconds) > 3600000) AS sub LIMIT 100",
+      "generated_sql": "SELECT COUNT(*) AS AlbumCount FROM (SELECT a.AlbumId FROM albums AS a JOIN tracks AS t ON t.AlbumId = a.AlbumId GROUP BY a.AlbumId HAVING SUM(t.Milliseconds) > 3600000) AS sub LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 8.061,
+      "latency_seconds": 12.1702,
       "error": null
     },
     {
@@ -503,14 +503,14 @@
       "difficulty": "hard",
       "question": "Which customers have purchased tracks from more than 5 distinct genres? Return the count of such customers.",
       "gold_sql": "SELECT COUNT(*) AS MultiGenreCustomers FROM (SELECT i.CustomerId FROM invoices i JOIN invoice_items ii ON i.InvoiceId = ii.InvoiceId JOIN tracks t ON ii.TrackId = t.TrackId GROUP BY i.CustomerId HAVING COUNT(DISTINCT t.GenreId) > 5)",
-      "generated_sql": "SELECT COUNT(*) AS CustomerCount FROM (SELECT c.CustomerId FROM customers AS c INNER JOIN invoices AS i ON i.CustomerId = c.CustomerId INNER JOIN invoice_items AS ii ON ii.InvoiceId = i.InvoiceId INNER JOIN tracks AS t ON t.TrackId = ii.TrackId INNER JOIN genres AS g ON g.GenreId = t.GenreId GROUP BY c.CustomerId HAVING COUNT(DISTINCT g.GenreId) > 5) AS sub LIMIT 100",
+      "generated_sql": "SELECT COUNT(*) AS CustomerCount FROM (SELECT c.CustomerId FROM customers AS c JOIN invoices AS i ON c.CustomerId = i.CustomerId JOIN invoice_items AS ii ON i.InvoiceId = ii.InvoiceId JOIN tracks AS t ON ii.TrackId = t.TrackId JOIN genres AS g ON t.GenreId = g.GenreId GROUP BY c.CustomerId HAVING COUNT(DISTINCT g.GenreId) > 5) AS sub LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": true,
-      "latency_seconds": 8.1575,
+      "latency_seconds": 11.9055,
       "error": null
     },
     {
@@ -518,14 +518,14 @@
       "difficulty": "hard",
       "question": "What is the total sales revenue generated by customers handled by each support representative? Return the employee's first name, last name, and total revenue rounded to 2 decimal places, ordered by total revenue descending.",
       "gold_sql": "SELECT e.FirstName, e.LastName, ROUND(SUM(i.Total), 2) AS TotalRevenue FROM employees e JOIN customers c ON e.EmployeeId = c.SupportRepId JOIN invoices i ON c.CustomerId = i.CustomerId GROUP BY e.EmployeeId, e.FirstName, e.LastName ORDER BY TotalRevenue DESC",
-      "generated_sql": "SELECT e.FirstName, e.LastName, ROUND(SUM(i.Total), 2) AS TotalRevenue FROM employees AS e JOIN customers AS c ON e.EmployeeId = c.SupportRepId JOIN invoices AS i ON c.CustomerId = i.CustomerId GROUP BY e.EmployeeId, e.FirstName, e.LastName ORDER BY TotalRevenue DESC LIMIT 100",
+      "generated_sql": "SELECT e.FirstName, e.LastName, ROUND(SUM(i.Total), 2) AS TotalRevenue FROM employees AS e JOIN customers AS c ON c.SupportRepId = e.EmployeeId JOIN invoices AS i ON i.CustomerId = c.CustomerId GROUP BY e.EmployeeId ORDER BY TotalRevenue DESC LIMIT 100",
       "sql_generation_success": true,
       "sql_validation_success": true,
       "sql_execution_success": true,
       "result_correct": true,
       "answer_generation_success": true,
       "answer_correct": "not_evaluated",
-      "latency_seconds": 8.5762,
+      "latency_seconds": 13.8344,
       "error": null
     }
   ]
